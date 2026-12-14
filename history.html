@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bank Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf0f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #aaa;
+            text-align: center;
+        }
+
+        h1 {
+            color: #123c69;
+        }
+
+        .balance {
+            background: #123c69;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            background: #16834a;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .withdraw {
+            background: #d93636;
+        }
+
+        ul {
+            text-align: left;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏦 My Bank</h1>
+    <p>Bank Management System</p>
+
+    <div class="balance">
+        <h3>Available Balance</h3>
+        <h2 id="balance">₹1000</h2>
+    </div>
+
+    <input type="number" id="amount"
+           placeholder="Enter Amount" min="0.01" step="0.01">
+
+    <br>
+
+    <button onclick="deposit()">Deposit</button>
+
+    <button class="withdraw"
+            onclick="withdraw()">Withdraw</button>
+
+    <h3>Transaction History</h3>
+
+    <ul id="history">
+        <li>Account opened with ₹1000</li>
+    </ul>
+
+</div>
+
+<script>
+
+    let balance = 1000;
+
+    function updateBalance() {
+        document.getElementById("balance").innerText =
+            "₹" + balance.toFixed(2);
+    }
+
+    function deposit() {
+
+        let amount = Number(
+            document.getElementById("amount").value
+        );
+
+        if (amount > 0 && Number.isFinite(amount)) {
+
+            balance += amount;
+
+            updateBalance();
+
+            addHistory("Deposited ₹" + amount.toFixed(2));
+
+        } else {
+            alert("Please enter a valid amount!");
+        }
+
+        document.getElementById("amount").value = "";
+    }
+
+    function withdraw() {
+
+        let amount = Number(
+            document.getElementById("amount").value
+        );
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+            alert("Please enter a valid amount!");
+        }
+
+        else if (amount > balance) {
+            alert("Insufficient Balance!");
+        }
+
+        else {
+            balance -= amount;
+
+            updateBalance();
+
+            addHistory("Withdrawn ₹" + amount.toFixed(2));
+        }
+
+        document.getElementById("amount").value = "";
+    }
+
+    function addHistory(message) {
+
+        let li = document.createElement("li");
+
+        li.innerText = message;
+
+        document.getElementById("history")
+            .prepend(li);
+    }
+
+</script>
+
+</body>
+</html>
